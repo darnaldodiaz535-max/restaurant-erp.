@@ -4,9 +4,9 @@ Transcripción de las X de la fotografía proporcionada. Se conservan los númer
 
 | Área | Con foto | Para marcar | Total |
 |---|---:|---:|---:|
-| Cocina | 7 | 6 | 13 |
+| Cocina | 6 | 6 | 12 |
 | Salón | 4 | 5 | 9 |
-| Copería | 3 | 0 | 3 |
+| Copería | 4 | 0 | 4 |
 | Barra | 5 | 1 | 6 |
 | **Total** | **19** | **12** | **31** |
 
@@ -22,7 +22,7 @@ Transcripción de las X de la fotografía proporcionada. Se conservan los númer
 | 8 | COCINA | Mesones inox y lavamanos | Marcar |
 | 9 | COCINA | Desagües / Sifones / Trampas Grasa | Marcar |
 | 10 | COCINA | Muros, de arriba hacia abajo | Marcar |
-| 11 | COCINA | Basurero entrada | Foto |
+| 11 | COPERIA | Basurero entrada | Foto |
 | 12 | COCINA | Limpiar el suelo al finalizar la limpieza profunda | Marcar |
 | 13 | COCINA | Limpiar y ordenar bodega | Foto |
 | 14 | SALON | Limpiar mesas y sillas, revisar que no tenga nada pegado por abajo y limpiar | Marcar |
@@ -49,7 +49,8 @@ Transcripción de las X de la fotografía proporcionada. Se conservan los númer
 1. Ejecutar `migrations/22_checkin_frecuencia_semanal.sql` en Oracle como script completo. Solo prepara columnas.
 2. Hacer manualmente commit/push de los archivos de esta entrega, excluyendo application-local.properties, y esperar a que Render publique la versión semanal.
 3. Ejecutar `migrations/23_limpieza_profunda_semanal_kali.sql` como script completo, después de confirmar el despliegue. No repetir 20 ni 21.
-4. Comprobar los conteos finales (31). Entrar a Check-in: las tareas semanales se mantienen visibles y conservan su estado durante toda la semana.
-5. Completar con el jefe correspondiente. Los pendientes se mantienen hasta el domingo; la semana siguiente genera nuevas instancias. Las evidencias anteriores se conservan.
+4. Ejecutar `migrations/26_basurero_entrada_coperia.sql` en Oracle para corregir también la plantilla ya existente. Es seguro si el cambio ya quedó aplicado por la migración 23.
+5. Comprobar los conteos finales (31). Entrar a Check-in: las tareas semanales se mantienen visibles y conservan su estado durante toda la semana.
+6. Completar con el jefe correspondiente. Los pendientes se mantienen hasta el domingo; la semana siguiente genera nuevas instancias. Las evidencias anteriores se conservan.
 
 No se aplicaron estos scripts a Oracle desde el agente ni se hicieron commits, push o despliegues. La firma del supervisor de la planilla queda representada por la cuenta, nombre y hora del jefe que confirma cada tarea; no se añadió una firma dibujada.
