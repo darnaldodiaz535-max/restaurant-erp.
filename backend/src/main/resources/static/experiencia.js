@@ -27,13 +27,13 @@ async function openTaskCamera(taskId,title,onSaved) {
     dialog.setAttribute('aria-label','Realizar tarea: '+title);
     const video=element('video');video.autoplay=true;video.muted=true;video.playsInline=true;video.hidden=true;
     const preview=element('img');preview.alt='Vista previa de la evidencia';preview.hidden=true;
-    const feedback=element('p','Toma una foto o elige una imagen JPG, PNG o WebP. Máximo 4 MB.');feedback.setAttribute('role','status');
+    const feedback=element('p','Toma una foto o elige una imagen JPG, PNG o WebP. Máximo 25 MB.');feedback.setAttribute('role','status');
     const input=element('input');input.type='file';input.accept='image/jpeg,image/png,image/webp';input.setAttribute('capture','environment');input.hidden=true;
     let stream=null,file=null,url=null,busy=false,cameraVersion=0;
     const stop=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.hidden=true;};
     const choose=async selected=>{
         if(!selected)return;
-        if(!['image/jpeg','image/png','image/webp'].includes(selected.type)||selected.size>4*1024*1024) {feedback.textContent='Selecciona una imagen JPG, PNG o WebP de hasta 4 MB.';return;}
+        if(!['image/jpeg','image/png','image/webp'].includes(selected.type)||selected.size>25*1024*1024) {feedback.textContent='Selecciona una imagen JPG, PNG o WebP de hasta 25 MB.';return;}
         ++cameraVersion;stop();if(url)URL.revokeObjectURL(url);file=selected;url=URL.createObjectURL(file);preview.src=url;preview.hidden=false;send.disabled=false;capture.disabled=true;
         feedback.textContent='Revisa la foto antes de enviarla. La tarea quedará pendiente de revisión.';
     };

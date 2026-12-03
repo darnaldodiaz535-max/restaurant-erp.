@@ -24,6 +24,6 @@ public class ApiErrors {
     }
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<?> large(MaxUploadSizeExceededException ex) {
-        return ResponseEntity.status(413).body(Map.of("error", "El archivo supera el tamaño permitido. Los horarios admiten hasta 4 MB."));
+        return ResponseEntity.status(413).body(Map.of("error", "El archivo supera el tamaño permitido (fotos: 25 MB; planillas: 10 MB)."));
     }
 }

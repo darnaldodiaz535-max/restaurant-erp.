@@ -923,8 +923,8 @@ function checkinTaskList(tasks, completableIds = [], refresh, feedback, reversib
                 confirm.disabled = true;
                 input.addEventListener("change", () => {
                     const file = input.files?.[0]; if (!file) return;
-                    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 4 * 1024 * 1024) {
-                        feedback.textContent = "Selecciona una foto JPG, PNG o WebP de hasta 4 MB.";
+                    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 25 * 1024 * 1024) {
+                        feedback.textContent = "Selecciona una foto JPG, PNG o WebP de hasta 25 MB.";
                         selectedFile = null; ++selectionVersion; confirm.disabled = true; selection.hidden = true;
                         picker.querySelector("span").textContent = "Adjuntar foto"; input.value = ""; return;
                     }
@@ -2960,8 +2960,8 @@ async function loadProfileVacationAdmin() {
 document.getElementById("profilePhotoInput").addEventListener("change", async event => {
     const file = event.target.files?.[0];
     if (!file || !currentProfile) return;
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 5 * 1024 * 1024) {
-        alert("Elige una imagen JPG, PNG o WebP de hasta 5 MB."); event.target.value = ""; return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 25 * 1024 * 1024) {
+        alert("Elige una imagen JPG, PNG o WebP de hasta 25 MB."); event.target.value = ""; return;
     }
     try {
         const source = await createImageBitmap(file);

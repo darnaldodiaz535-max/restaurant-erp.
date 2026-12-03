@@ -101,8 +101,8 @@ public class AreaCheckinService {
         if (!"PENDIENTE".equals(task[3]) || !inPeriod(task[4], start, today))
             throw error(HttpStatus.CONFLICT, "Solo se pueden completar tareas pendientes de su período actual.");
         if ("FOTO".equals(task[2])) {
-            if (bytes == null || bytes.length == 0 || bytes.length > 4 * 1024 * 1024)
-                throw error(HttpStatus.BAD_REQUEST, "Adjunta una fotografía válida de hasta 4 MB.");
+            if (bytes == null || bytes.length == 0 || bytes.length > ImageUpload.MAX_BYTES)
+                throw error(HttpStatus.BAD_REQUEST, "Adjunta una fotografía válida de hasta " + ImageUpload.MAX_SIZE_LABEL + ".");
             String type = ImageUpload.validate(bytes, claimedType);
             jdbc.update("INSERT INTO APP_CHECKIN_EVIDENCIA(ID_REGISTRO,NOMBRE_ARCHIVO,TIPO_CONTENIDO,FOTO) VALUES(?,?,?,?)",
                     id, ImageUpload.safeName(filename), type, bytes);

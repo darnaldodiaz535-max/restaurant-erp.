@@ -21,7 +21,7 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/api/evidencias")
 public class TaskEvidenceController {
-    private static final long MAX_PHOTO_BYTES = 4 * 1024 * 1024;
+    private static final long MAX_PHOTO_BYTES = ImageUpload.MAX_BYTES;
     private final JdbcTemplate jdbc;
     private final RoleAccessService access;
     private final ActivityService activity;
@@ -50,7 +50,7 @@ public class TaskEvidenceController {
 public ResponseEntity<?> submit(@RequestParam long taskId, @RequestParam MultipartFile photo, HttpSession session) throws IOException {
  RoleAccessService.User user = access.current(session);
  if (photo == null || photo.isEmpty() || photo.getSize() > MAX_PHOTO_BYTES || photo.getContentType() == null || !List.of("image/jpeg", "image/png", "image/webp").contains(photo.getContentType()))
-return ResponseEntity.badRequest().body(Map.of("error", "Adjunta una foto JPG, PNG o WebP de hasta 4 MB."));
+return ResponseEntity.badRequest().body(Map.of("error", "Adjunta una foto JPG, PNG o WebP de hasta " + ImageUpload.MAX_SIZE_LABEL + "."));
 
 // PARA QUÉ SIRVE:
 // Solo permite enviar fotografía si la tarea fue configurada con método FOTO.

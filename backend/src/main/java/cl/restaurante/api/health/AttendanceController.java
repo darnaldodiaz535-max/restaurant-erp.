@@ -45,7 +45,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class AttendanceController {
     private static final ZoneId CHILE = ZoneId.of("America/Santiago");
     private static final DateTimeFormatter HOUR = DateTimeFormatter.ofPattern("HH:mm");
-    private static final long MAX_PHOTO_BYTES = 4 * 1024 * 1024;
+    private static final long MAX_PHOTO_BYTES = ImageUpload.MAX_BYTES;
     private static final SecureRandom QR_RANDOM = new SecureRandom();
     private static final long QR_LIFETIME_MS = 60_000;
     private final JdbcTemplate jdbc;
@@ -129,7 +129,7 @@ public class AttendanceController {
         RoleAccessService.User user = access.current(session);
         if (photo == null || photo.isEmpty() || photo.getSize() > MAX_PHOTO_BYTES
                 || photo.getContentType() == null || !Set.of("image/jpeg", "image/png", "image/webp").contains(photo.getContentType())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La foto debe ser JPG, PNG o WebP y pesar hasta 4 MB.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La foto debe ser JPG, PNG o WebP y pesar hasta " + ImageUpload.MAX_SIZE_LABEL + ".");
         }
         String action = tipo == null ? "" : tipo.trim().toUpperCase();
         if (!Set.of("ENTRADA", "SALIDA").contains(action)) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Elige Entrada o Salida.");

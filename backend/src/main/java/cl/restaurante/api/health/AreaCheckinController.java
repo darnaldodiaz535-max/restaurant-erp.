@@ -35,7 +35,7 @@ public class AreaCheckinController {
     @PostMapping(value="/tareas/{id}/foto", consumes=MediaType.MULTIPART_FORM_DATA_VALUE)
     public java.util.Map<String,String> photo(@PathVariable long id, @RequestParam MultipartFile foto, HttpSession session) throws IOException {
         var user=access.current(session);
-        if (foto.isEmpty() || foto.getSize()>4L*1024*1024) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Adjunta una foto de hasta 4 MB.");
+        if (foto.isEmpty() || foto.getSize()>ImageUpload.MAX_BYTES) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Adjunta una foto de hasta " + ImageUpload.MAX_SIZE_LABEL + ".");
         service.complete(user,id,foto.getBytes(),foto.getContentType(),foto.getOriginalFilename());
         return java.util.Map.of("status","guardado");
     }

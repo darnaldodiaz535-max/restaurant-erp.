@@ -24,7 +24,7 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 @RequestMapping("/api/checkin")
 public class CheckinController {
-    private static final long MAX_PHOTO_BYTES = 4L * 1024 * 1024;
+    private static final long MAX_PHOTO_BYTES = ImageUpload.MAX_BYTES;
     private final RoleAccessService access;
     private final CheckinService checkin;
 

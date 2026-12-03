@@ -336,7 +336,7 @@ async function renderSchedules(container) {
     const form = element("form", undefined, "record-form"); form.hidden = true;
     const titleLabel = element("label", "Título del horario");
     const title = element("input"); title.required = true; title.maxLength = 160; title.name = "title"; titleLabel.append(title);
-    const imageLabel = element("label", "Imagen JPG, PNG o WebP (máximo 4 MB)");
+    const imageLabel = element("label", "Imagen JPG, PNG o WebP (máximo 25 MB)");
     const image = element("input"); image.type = "file"; image.accept = "image/jpeg,image/png,image/webp"; image.required = true; image.name = "image"; imageLabel.append(image);
     const fields = element("div", undefined, "record-form-fields"); fields.append(titleLabel, imageLabel);
     const recipientsLabel=element("label","Avisar a estos trabajadores (selecciona los afectados; Ctrl permite varios)");
@@ -384,7 +384,7 @@ async function renderSchedules(container) {
         event.preventDefault();
         if (!isOwnerRole()) return;
         const file = image.files?.[0];
-        if (!file || file.size > 4 * 1024 * 1024) { feedback.textContent = "Selecciona una imagen de hasta 4 MB."; return; }
+        if (!file || file.size > 25 * 1024 * 1024) { feedback.textContent = "Selecciona una imagen de hasta 25 MB."; return; }
         const data = new FormData(form); if (form.dataset.replace) data.append("replaceId", form.dataset.replace);
         save.disabled = true;
         try { await uploadRequest("/api/horarios", data); form.hidden = true; form.reset(); await load(); await loadDashboardMetrics(); }
